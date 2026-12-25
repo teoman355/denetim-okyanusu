@@ -1,0 +1,42 @@
+name: gunluk-derleme
+on:
+  schedule:
+    - cron: '40 */3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['arac/**', 'kaynak/**', '.github/workflows/gunluk.yml']
+permissions:
+  contents: write
+concurrency:
+  group: derleme
+  cancel-in-progress: false
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Yeni raporları al
+        run: python3 arac/al.py 2>&1 | tee ham/gunluk.txt
+      - name: Ham veriyi kaydet
+        run: |
+          git config user.name "okyanus-bot"; git config user.email "okyanus-bot@users.noreply.github.com"
+          git add ham
+          git diff --cached --quiet || (git commit -q -m "Yeni raporlar $(date -u +%F)" && git push -q)
+      - name: Derle
+        run: python3 arac/kur.py
+      - name: Yayımla (gh-pages)
+        run: |
+          set -e
+          git fetch -q --depth 1 origin gh-pages || true
+          if git rev-parse -q --verify FETCH_HEAD >/dev/null && git show FETCH_HEAD:veri/surum.json > /tmp/eski.json 2>/dev/null; then
+            ESKI=$(python3 -c "import json;print(json.load(open('/tmp/eski.json'))['surum'])")
+            YENI=$(python3 -c "import json;print(json.load(open('cikti/veri/surum.json'))['surum'])")
+            if [ "$ESKI" = "$YENI" ] && [ "${{ github.event_name }}" = "schedule" ]; then echo "değişiklik yok"; exit 0; fi
+          fi
+          export GIT_INDEX_FILE=/tmp/yayin.index
+          git --work-tree=cikti add -A .
+          TREE=$(git write-tree)
+          COMMIT=$(echo "Yayın $(date -u +%FT%TZ)" | git commit-tree $TREE)
+          git push -q -f origin $COMMIT:refs/heads/gh-pages

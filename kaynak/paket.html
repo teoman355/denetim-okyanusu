@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Denetim Okyanusu</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#15213b;--mut:#5f6a85;--line:#e1e5ee;--ac:#1f4fbf;--soft:#edf2fd;--hot:#c0392b;--warm:#c97400;--cool:#2e7d5b}
+:root[data-t="dark"]{--bg:#0d1322;--card:#161e33;--ink:#e8ecf6;--mut:#9aa5bf;--line:#27314c;--ac:#83a9ff;--soft:#1b2645;--hot:#ff7b6b;--warm:#ffb347;--cool:#63c69b}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#0b1f4d,#1f4fbf 60%,#1387a8);color:#fff;padding:22px 20px 0}
+.w{max-width:1280px;margin:auto}
+.hd{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+h1{margin:0;font-size:31px;letter-spacing:-.5px}
+.sub{opacity:.85;font-size:14px}
+.gs{margin-left:auto;display:flex;gap:8px;flex:1;max-width:520px;min-width:240px}
+.gs input{flex:1;border:0;border-radius:10px;padding:11px 14px;font:inherit}
+.hb{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;padding:9px 13px;font:inherit;cursor:pointer}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-top:16px}
+nav button{background:transparent;border:0;color:#fff;padding:11px 15px;border-radius:12px 12px 0 0;cursor:pointer;font:inherit}
+nav button.on{background:var(--bg);color:var(--ink);font-weight:650}
+main{max-width:1280px;margin:auto;padding:20px 20px 80px}
+h2{font-size:20px;margin:26px 0 10px}h3{font-size:16px;margin:18px 0 8px}
+a{color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 2px rgba(20,35,70,.04)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stats .card{margin:0;border-top:4px solid var(--ac)}
+.stats b{display:block;font-size:28px;color:var(--ac);line-height:1.2}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:12px}
+.tile{cursor:pointer;margin:0;text-align:left;font:inherit;color:inherit}
+.tile:hover{border-color:var(--ac)}
+.tile b{display:block;font-size:16px;margin-bottom:8px}
+.mm{display:grid;grid-template-columns:62px 1fr 42px;gap:8px;align-items:center;font-size:13px;color:var(--mut);margin:3px 0}
+.bar{height:7px;background:var(--line);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;border-radius:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.row{display:block;width:100%;text-align:left;padding:9px 2px;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit}
+.row:first-child{border-top:0}
+button.row{cursor:pointer}button.row:hover{background:var(--soft)}
+.layout{display:grid;grid-template-columns:290px 1fr;gap:20px;align-items:start}
+aside{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
+aside button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:9px;padding:8px 10px;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+aside button.on{background:var(--ac);color:#fff}aside button span:last-child{opacity:.7;font-variant-numeric:tabular-nums}
+input[type=search],input[type=text],select{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input.big{width:100%;border:2px solid var(--ac);font-size:16px;padding:14px 16px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.top{display:flex;gap:16px;align-items:flex-start}
+.pc{min-width:78px;font-size:30px;font-weight:750;text-align:center;line-height:1.05;font-variant-numeric:tabular-nums}
+.pc small{display:block;font-size:11px;font-weight:400;color:var(--mut);margin-top:3px}
+.mut{color:var(--mut);font-size:13px}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:1px 8px;background:var(--soft);color:var(--ac);margin-right:6px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:2px 11px;margin:4px 5px 0 0;font:inherit;font-size:13px;cursor:pointer;color:var(--ac);background:none}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:8px 15px;font:inherit;cursor:pointer}
+.btn2{background:var(--soft);color:var(--ac);border:0;border-radius:8px;padding:4px 11px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}
+.fix{background:var(--soft);border-radius:9px;padding:7px 11px;margin:8px 0 4px;font-size:14px}
+.sh{display:grid;grid-template-columns:54px 1fr auto;gap:10px;align-items:center}
+.sh .n{font-weight:700;font-variant-numeric:tabular-nums}
+.fd{padding:9px 0;border-top:1px dashed var(--line);display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.fd .act{white-space:nowrap}
+.inner{margin:2px 0 10px 24px;border-left:3px solid var(--soft);padding-left:14px}
+mark{background:#ffe27a;color:#111;border-radius:2px}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(820px,100%);background:var(--card);box-shadow:-10px 0 40px rgba(0,0,0,.3);display:none;flex-direction:column;z-index:20}
+#dr.on{display:flex}#drh{padding:14px 20px;border-bottom:1px solid var(--line)}#drb{overflow:auto;padding:10px 26px 60px;font-size:16px;line-height:1.75}
+#drb p{margin:0 0 13px}#drb p.son{background:var(--soft);border-left:4px solid var(--ac);padding:10px 14px;border-radius:0 9px 9px 0}
+#drb p.tb{font:13px/1.5 ui-monospace,Consolas,monospace;margin:0 0 3px;color:var(--mut)}
+#drb h4{margin:22px 0 6px;color:var(--ac);font-size:16px}
+.prog{height:5px;background:var(--line);border-radius:4px;margin:8px 0}.prog i{display:block;height:5px;background:var(--ac);border-radius:4px}
+.warn{background:#fff4d6;color:#5c4400;border-radius:10px;padding:12px 16px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;font-size:14px}
+@media(max-width:860px){.layout,.two{grid-template-columns:1fr}aside{position:static;max-height:240px}.pc{min-width:60px;font-size:23px}}
+@media print{header,aside,.btn,.btn2,#dr{display:none!important}body{background:#fff}.layout{display:block}}
+</style></head><body>
+<header><div class="w">
+<div class="hd"><div><h1>Denetim Okyanusu</h1><div class="sub" id="sub"></div></div>
+<form class="gs" id="gf"><input type="search" id="gq" placeholder="Her yerde ara: yıllık izin, ecrimisil, doğrudan temin..."><button class="hb">Ara</button></form>
+<button class="hb" id="tm">Gece / gündüz</button></div>
+<nav id="nav"></nav></div></header>
+<main id="m">Yükleniyor...</main>
+<div id="dr"><div id="drh"></div><div id="drb"></div></div>
+
+<script src="veri/cekirdek.js"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),m=$('#m');
+if(!window.D){m.innerHTML='<div class="warn"><b>Veri klasörü bulunamadı.</b> Zip dosyasını önce bir klasöre çıkarın (sağ tık, Tümünü ayıkla), sonra çıkan klasördeki BURADAN AÇ dosyasını açın.</div>';throw 0}
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const N=n=>n.toLocaleString('tr-TR');
+const SC=['Belediye ve bağlı idareler','Belediye şirketleri'],SC1=['kurum','şirket'];
+const col=p=>p>=40?'var(--hot)':p>=15?'var(--warm)':'var(--cool)';
+const bar=(p,max=100)=>`<div class="bar"><i style="width:${Math.min(100,p*100/max)}%;background:${col(p)}"></i></div>`;
+const FOLD={'ı':'i','i':'i','î':'i','ş':'s','ç':'c','ğ':'g','ö':'o','ü':'u','û':'u','â':'a'};
+const fold=s=>s.toLocaleLowerCase('tr').replace(/[ıîşçğöüûâ]/g,c=>FOLD[c]);
+const CL={i:'[iıİIîÎ]',s:'[sşSŞ]',c:'[cçCÇ]',g:'[gğGĞ]',o:'[oöOÖ]',u:'[uüûUÜÛ]',a:'[aâAÂ]'};
+function rx(q,f='i'){const p=[...fold(q.trim())].map(ch=>/\s/.test(ch)?' ':CL[ch]||ch.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('').replace(/ +/g,'\\s+');return new RegExp(p,f)}
+const hi=(t,r)=>r?E(t).replace(new RegExp(r.source,'gi'),x=>'<mark>'+x+'</mark>'):E(t);
+
+/* veri parcalari */
+const wait={},cache=new Map();
+window.OK=(k,b)=>{if(wait[k])wait[k](b)};
+async function unz(b){const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
+ return JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
+function load(k){if(cache.has(k))return cache.get(k);
+ const p=new Promise((res,rej)=>{const s=document.createElement('script');s.src=`veri/${k}.js`;
+  wait[k]=b=>{s.remove();delete wait[k];unz(b).then(res,rej)};s.onerror=()=>{cache.delete(k);rej(new Error(k+' dosyası açılamadı'))};document.head.appendChild(s)});
+ cache.set(k,p);if(cache.size>8)cache.delete(cache.keys().next().value);return p}
+const body=async j=>(await load('b'+Math.floor(j/D.CH)))[j%D.CH];
+
+/* kayit */
+let ST={};try{ST=JSON.parse(localStorage.getItem('okyanus3')||'{}')}catch(e){}
+ST.f=ST.f||{};ST.t=ST.t||{};
+const save=()=>{try{localStorage.setItem('okyanus3',JSON.stringify(ST))}catch(e){}};
+if(ST.dark??matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.t='dark';
+$('#tm').onclick=()=>{const d=document.documentElement;ST.dark=d.dataset.t!=='dark';d.dataset.t=ST.dark?'dark':'';save()};
+
+/* F: [rapor, baslik, konu, sayfa]  R: [slug, ad, yil, tur, il, bulgu] */
+const F=D.F,R=D.R,T=D.T,A=D.A;
+const pdf=(i,pg)=>`https://www.sayistay.gov.tr/reports/download/${encodeURIComponent(R[i][0])}${pg?'#page='+pg:''}`;
+const fnd=(j,r,list)=>{const f=F[j],p=R[f[0]];return `<div class="fd"><div><div>${hi(f[1],r)}</div><div class="mut">${E(p[1])} · ${p[2]} · rapor s. ${f[3]}</div></div>
+<div class="act"><button class="btn2" data-read="${j}" data-list="${list}">Tam metin</button> <a class="btn2" href="${pdf(f[0],f[3])}" target="_blank" rel="noopener">PDF</a> <button class="btn2" data-star="${j}" title="Listeme ekle">${ST.f[j]?'★':'☆'}</button></div></div>`};
+
+/* listeler: daha fazla dugmesi */
+const LISTS=[];
+const reg=ids=>LISTS.push(ids)-1;
+function more(box,li,r,n=25,from=0){const ids=LISTS[li];box.insertAdjacentHTML('beforeend',ids.slice(from,from+n).map(j=>fnd(j,r,li)).join(''));
+ if(ids.length>from+n){const b=document.createElement('button');b.className='btn';b.textContent=`Daha fazla göster (${N(ids.length-from-n)} bulgu daha)`;b.onclick=()=>{b.remove();more(box,li,r,n*2,from+n)};box.appendChild(b)}}
+
+/* ---------- panel ---------- */
+function panel(){
+ const tiles=A.map((a,i)=>`<button class="card tile" data-area="${i}"><b>${E(a.t)}</b>${[0,1].map(s=>`<div class="mm"><span>${['Belediye','Şirket'][s]}</span>${bar(a.p[s])}<span>%${a.p[s]}</span></div>`).join('')}<div class="mut">${N(a.n)} bulgu · ${a.k} konu</div></button>`).join('');
+ const top=s=>T.map((t,i)=>[i,t.S[s]]).filter(x=>x[1]&&!T[x[0]].o).sort((a,b)=>b[1].p-a[1].p).slice(0,20).map(([i,x])=>`<button class="row" data-topic="${s}:${i}"><b style="color:${col(x.p)}">%${x.p}</b> ${E(T[i].t)}${bar(x.p,x.p>60?100:70)}</button>`).join('');
+ const trend=s=>T.map((t,i)=>[i,t.S[s]]).filter(x=>x[1]&&x[1].k>=8&&!T[x[0]].o).sort((a,b)=>(b[1].r-b[1].p)-(a[1].r-a[1].p)).slice(0,8).map(([i,x])=>`<button class="row" data-topic="${s}:${i}">▲ ${E(T[i].t)} <span class="mut">genel %${x.p}, son dönem %${x.r}</span></button>`).join('');
+ m.innerHTML=`<div class="stats">${D.stat.map(a=>`<div class="card"><b>${N(a[0])}</b>${E(a[1])}</div>`).join('')}</div>
+ ${D.tarama?`<div class="card" style="border-left:5px solid var(--cool)">✔ ${E(D.tarama)} <span class="mut">Ayrıntı: Hakkında sekmesi.</span></div>`:''}
+ <h2>Alan haritası</h2><p class="mut">Yüzde: o türdeki kurumların kaçında bu alanda en az bir bulgu yazılmış. Bir kutuya tıklayın.</p><div class="tiles">${tiles}</div>
+ <div class="two"><div><h2>Belediyelerde en yaygın 20 konu</h2><div class="card">${top(0)}</div></div><div><h2>Şirketlerde en yaygın 20 konu</h2><div class="card">${top(1)}</div></div></div>
+ <div class="two"><div><h2>Belediyelerde yükselenler</h2><div class="card">${trend(0)}</div></div><div><h2>Şirketlerde yükselenler</h2><div class="card">${trend(1)}</div></div></div>`}
+
+/* ---------- konular ---------- */
+const V={s:0,a:-1,q:'',sort:'p'};
+function sorun(){
+ const s=V.s,have=T.map((t,i)=>i).filter(i=>T[i].S[s]);
+ const sideA=`<button data-a="-1" class="${V.a<0?'on':''}"><span>Tüm alanlar</span><span>${have.length}</span></button>`+A.map((a,i)=>`<button data-a="${i}" class="${V.a===i?'on':''}"><span>${E(a.t)}</span><span>%${a.p[s]}</span></button>`).join('');
+ m.innerHTML=`<p class="mut">Büyük sayı: incelenen ${N(D.inst[s])} ${['belediye ve bağlı idarenin','belediye şirketinin'][s]} yüzde kaçında bu konu rapora yazılmış. Konuyu açınca alt başlıklar, alt başlığı açınca bulgular gelir.</p>
+ <div class="layout"><aside class="card">${sideA}</aside><div><div class="tools"><input type="search" id="tq" placeholder="Bu sayfada başlık süz..." value="${E(V.q)}" style="flex:1">
+ <select id="so"><option value="p">En yaygın</option><option value="r">Son dönemde en yaygın</option><option value="n">En çok bulgu</option><option value="t">A - Z</option></select></div><div id="kl"></div></div></div>`;
+ $('#so').value=V.sort;
+ const draw=()=>{const r=V.q.length>1?rx(V.q):null;
+  let l=have.filter(i=>(V.a<0||T[i].a===V.a)&&(!r||r.test(T[i].t)||T[i].S[s].c.some(c=>r.test(c[0]))));
+  l.sort((a,b)=>{const x=T[a].S[s],y=T[b].S[s];return T[a].o-T[b].o||(V.sort==='t'?T[a].t.localeCompare(T[b].t,'tr'):y[V.sort]-x[V.sort]||y.n-x.n)});
+  $('#kl').innerHTML=l.map(i=>card(s,i)).join('')||'<p>Eşleşen başlık yok.</p>'};
+ $('#tq').oninput=e=>{V.q=e.target.value;draw()};$('#so').onchange=e=>{V.sort=e.target.value;draw()};
+ m.querySelector('aside').onclick=e=>{const b=e.target.closest('[data-a]');if(b){V.a=+b.dataset.a;sorun();scrollTo(0,0)}};draw()}
+function card(s,i){const t=T[i],x=t.S[s],d=x.r-x.p,id=s+':'+t.t;
+ return `<div class="card" id="k${i}"><div class="top"><div class="pc" style="color:${col(x.p)}">%${N(x.p)}<small>son dönem<br>%${x.r} ${d>2?'▲':d<-2?'▼':''}</small></div><div style="flex:1">
+ <span class="tag">${E(A[t.a].t)}</span><h3 style="margin:5px 0">${E(t.t)}</h3>${bar(x.p)}<div class="mut">${N(x.n)} bulgu · ${N(x.k)} ${SC1[s]} · ${x.c.length} alt başlık</div>
+ <div class="fix"><b>Ne yapmalı:</b> ${E(t.fix)}</div>${t.law.map(c=>{const[n,a]=c.split(':');return D.LN[n]?`<button class="chip" data-law="${n}" data-art="${a}">${n} sayılı ${E(D.LN[n][1])} md. ${a}</button>`:''}).join('')}
+ <div style="margin-top:9px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn" data-open="${s}:${i}">Alt başlıkları aç</button><label class="mut"><input type="checkbox" data-chk="${E(id)}" ${ST.t[id]?'checked':''}> Bizde kontrol edildi</label></div>
+ <div class="alt"></div></div></div></div>`}
+function openTopic(s,i){const box=$(`#k${i} .alt`);if(!box)return;if(box.childElementCount){box.innerHTML='';return}
+ const x=T[i].S[s],r=V.q.length>1?rx(V.q):null,grp=x.c.map((c,k)=>[c,k]).filter(y=>y[0][2]>1),tek=x.c.filter(c=>c[2]===1);
+ if(r)grp.sort((a,b)=>r.test(b[0][0])-r.test(a[0][0]));
+ box.innerHTML='<div class="gr"></div>'+(tek.length?`<h3>Tekil bulgular (${N(tek.length)})</h3><div class="tk"></div>`:'');
+ const gr=box.querySelector('.gr');
+ const page=from=>{gr.insertAdjacentHTML('beforeend',grp.slice(from,from+40).map(([c,k])=>`<button class="row sh" data-sub="${s}:${i}:${k}"><span class="n" style="color:${col(100*c[3]/D.inst[s])}">${pct(c[3],s)}</span><span>${hi(c[0],r)}</span><span class="mut">${c[3]} ${SC1[s]} · ${c[2]} bulgu ▾</span></button><div class="inner" hidden></div>`).join(''));
+  if(grp.length>from+40){const b=document.createElement('button');b.className='btn';b.textContent=`Daha fazla alt başlık (${N(grp.length-from-40)} tane daha)`;b.onclick=()=>{b.remove();page(from+40)};gr.appendChild(b)}};
+ page(0);
+ if(tek.length)more(box.querySelector('.tk'),reg(tek.map(c=>c[1])),null,grp.length?10:25)}
+const pct=(k,s)=>{const p=100*k/D.inst[s];return '%'+(p<1?p.toFixed(1).replace('.',','):Math.round(p))};
+function openSub(b){const box=b.nextElementSibling;box.hidden=!box.hidden;if(box.childElementCount)return;
+ const[s,i,k]=b.dataset.sub.split(':').map(Number),c=T[i].S[s].c[k];more(box,reg(Array.from({length:c[2]},(_,n)=>c[1]+n)),null)}
+
+/* ---------- okuyucu ---------- */
+let cur={li:-1,j:-1},curR=null;
+function parts(t,r){return t.split('\n').map(p=>{const cls=/^\s*Sonuç (olarak|itibariyle|itibarıyla)/i.test(p)?'son':p.includes(' | ')?'tb':'';return `<p class="${cls}">${hi(p,r)}</p>`}).join('')}
+async function read(j,li){cur={j,li};const f=F[j],p=R[f[0]],ids=li>=0?LISTS[li]:[j],n=ids.indexOf(j);
+ $('#dr').classList.add('on');
+ $('#drh').innerHTML=`<div class="tools"><button class="btn2" id="dx">✕ Kapat</button><button class="btn2" id="dp" ${n<=0?'disabled':''}>← Önceki</button><button class="btn2" id="dn" ${n>=ids.length-1?'disabled':''}>Sonraki →</button><span class="mut">${n+1} / ${ids.length}</span><a class="btn2" href="${pdf(f[0],f[3])}" target="_blank" rel="noopener">Raporun PDF'i (s. ${f[3]})</a><button class="btn2" data-star="${j}">${ST.f[j]?'★ Listemde':'☆ Listeme ekle'}</button></div>
+ <h3 style="margin:10px 0 2px">${E(f[1])}</h3><div class="mut">${E(p[1])} · ${p[2]} yılı · <span class="tag">${E(T[f[2]]?T[f[2]].t:'Diğer')}</span></div>`;
+ $('#dx').onclick=()=>$('#dr').classList.remove('on');$('#dp').onclick=()=>read(ids[n-1],li);$('#dn').onclick=()=>read(ids[n+1],li);
+ $('#drb').innerHTML='Metin açılıyor...';
+ try{const t=await body(j);if(cur.j!==j)return;$('#drb').innerHTML=parts(t,curR)+'<p class="mut">Metin PDF dosyasından otomatik çıkarıldı. Tablolar bozuk görünebilir; alıntı yapmadan önce PDF ile karşılaştırın.</p>';
+  const mk=$('#drb mark');$('#drb').scrollTop=0;if(mk)mk.scrollIntoView({block:'center'})}catch(e){$('#drb').textContent=e.message}}
+addEventListener('keydown',e=>{if(!$('#dr').classList.contains('on'))return;if(e.key==='Escape')$('#dr').classList.remove('on');if(e.key==='ArrowRight')$('#dn')?.click();if(e.key==='ArrowLeft')$('#dp')?.click()});
+
+/* ---------- kurumlar ---------- */
+let INST=null;
+function insts(){if(INST)return INST;const M=new Map();R.forEach((r,i)=>{let o=M.get(r[1]);if(!o)M.set(r[1],o={ad:r[1],tur:r[3],il:r[4],reps:[],n:0});o.reps.push(i);o.n+=r[5]});
+ return INST=[...M.values()].sort((a,b)=>a.ad.localeCompare(b.ad,'tr'))}
+const KV={q:'',il:'',tur:'-1'};
+function kurum(){const I=insts(),iller=[...new Set(I.map(x=>x.il).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));
+ m.innerHTML=`<h2>Kurum karnesi</h2><p class="mut">Bir belediye ya da şirket seçin; raporlarına ve tüm bulgularına bakın.</p><div class="tools"><input type="search" id="iq" placeholder="Kurum adı: Karaburun, İzsu, Beltur..." value="${E(KV.q)}" style="flex:1">
+ <select id="il"><option value="">Tüm iller</option>${iller.map(x=>`<option>${x}</option>`).join('')}</select><select id="it"><option value="-1">Tüm türler</option>${SC.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select></div><div id="io" class="card"></div>`;
+ $('#il').value=KV.il;$('#it').value=KV.tur;
+ const draw=(lim=80)=>{const r=KV.q.length>1?rx(KV.q):null;const l=I.filter(x=>(!r||r.test(x.ad))&&(!KV.il||x.il===KV.il)&&(KV.tur<0||x.tur==KV.tur));
+  $('#io').innerHTML=`<div class="mut">${N(l.length)} kurum</div>`+l.slice(0,lim).map(x=>`<button class="row" data-inst="${I.indexOf(x)}">${hi(x.ad,r)} <span class="mut">${SC1[x.tur]} · ${x.reps.length} rapor · ${x.n} bulgu</span></button>`).join('')+(l.length>lim?'<button class="btn" id="mr">Tümünü göster</button>':'');
+  if($('#mr'))$('#mr').onclick=()=>draw(1e5)};
+ $('#iq').oninput=e=>{KV.q=e.target.value;draw()};$('#il').onchange=e=>{KV.il=e.target.value;draw()};$('#it').onchange=e=>{KV.tur=e.target.value;draw()};draw()}
+let BYREP=null;
+function karne(k){const x=insts()[k];if(!BYREP){BYREP=R.map(()=>[]);F.forEach((f,j)=>BYREP[f[0]].push(j))}
+ const ids=x.reps.flatMap(i=>BYREP[i]),g=new Map();ids.forEach(j=>{const a=T[F[j][2]]?T[F[j][2]].a:-1;(g.get(a)||g.set(a,[]).get(a)).push(j)});
+ m.innerHTML=`<button class="btn2" data-tab="k">← Kurum listesi</button><h2>${E(x.ad)}</h2><div class="card">${x.reps.sort((a,b)=>R[b][2]-R[a][2]).map(i=>`<div class="row">${R[i][2]} yılı raporu · ${R[i][5]} bulgu <a class="btn2" href="${pdf(i)}" target="_blank" rel="noopener">PDF</a></div>`).join('')}</div>`+
+ [...g].sort((a,b)=>b[1].length-a[1].length).map(([a,l])=>`<div class="card"><h3 style="margin-top:0">${E(a<0?'Diğer':A[a].t)} (${l.length})</h3><div data-fill="${reg(l)}"></div></div>`).join('');
+ m.querySelectorAll('[data-fill]').forEach(d=>more(d,+d.dataset.fill,null,8));scrollTo(0,0)}
+
+/* ---------- mevzuat ---------- */
+/* M: [ad, tur, no, ilgi, konu, parca, url] */
+const M=D.M,MT=D.MT,MK=D.MK,IL=['Doğrudan belediye mevzuatı','Belediyeye değinen mevzuat','Genel mevzuat'];
+const doc=async i=>(await load('m'+M[i][5]))[i];
+const MV={ilgi:-1,tur:-1,konu:-1,q:''};
+function mrow(i,r){const x=M[i];return `<button class="row" data-doc="${i}">${hi(x[0],r)} <span class="mut">${E(MT[x[1]])} · ${E(x[2])} · ${E(MK[x[4]])}</span></button>`}
+function mevzuat(){
+ m.innerHTML=`<h2>Temel mevzuat</h2><div class="card">${D.temel.map(g=>`<div class="row"><b>${E(g[0])}</b><br>${g[1].map(n=>D.LN[n]?`<button class="chip" data-law="${n}">${n} ${E(D.LN[n][1])}</button>`:'').join('')}</div>`).join('')}</div>
+ <h2>Mevzuat kütüphanesi (${N(M.length)} metin)</h2><div class="tools"><input type="search" id="mq" placeholder="Mevzuat adında süz: zabıta, ecrimisil, harcırah..." value="${E(MV.q)}" style="flex:1">
+ <select id="mi"><option value="-1">Tüm ilgi düzeyleri</option>${IL.map((x,i)=>`<option value="${i}">${x} (${N(M.filter(y=>y[3]===i).length)})</option>`).join('')}</select>
+ <select id="mt"><option value="-1">Tüm türler</option>${MT.map((x,i)=>`<option value="${i}">${x} (${N(M.filter(y=>y[1]===i).length)})</option>`).join('')}</select></div>
+ <div id="mk">${['Tümü',...MK].map((x,i)=>`<button class="chip ${MV.konu===i-1?'on':''}" data-mk="${i-1}">${E(x)}</button>`).join('')}</div><div class="card" id="mo"></div>`;
+ $('#mi').value=MV.ilgi;$('#mt').value=MV.tur;
+ const draw=(lim=100)=>{const r=MV.q.length>1?rx(MV.q):null;const l=[];M.forEach((x,i)=>{if((MV.ilgi<0||x[3]===MV.ilgi)&&(MV.tur<0||x[1]===MV.tur)&&(MV.konu<0||x[4]===MV.konu)&&(!r||r.test(x[0])||r.test(x[2])))l.push(i)});
+  $('#mo').innerHTML=`<div class="mut">${N(l.length)} metin</div>`+l.slice(0,lim).map(i=>mrow(i,r)).join('')+(l.length>lim?`<button class="btn" id="mm">Daha fazla (${N(l.length-lim)})</button>`:'');
+  if($('#mm'))$('#mm').onclick=()=>draw(lim+300)};
+ $('#mq').oninput=e=>{MV.q=e.target.value;draw()};$('#mi').onchange=e=>{MV.ilgi=+e.target.value;draw()};$('#mt').onchange=e=>{MV.tur=+e.target.value;draw()};
+ $('#mk').onclick=e=>{const b=e.target.closest('[data-mk]');if(b){MV.konu=+b.dataset.mk;$('#mk').querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));draw()}};draw()}
+const ART=/^\s*(?:(?:EK|GEÇİCİ|Ek|Geçici|MÜKERRER|Mükerrer)\s+)?(?:MADDE|Madde)\s*(\d+(?:\/[A-ZÇĞİÖŞÜ])?)\s*[-–—(:]/;
+async function openDoc(i,art,q){const x=M[i];cur={j:-2,li:-1};$('#dr').classList.add('on');
+ $('#drh').innerHTML=`<div class="tools"><button class="btn2" id="dx">✕ Kapat</button><a class="btn2" href="${x[6]}" target="_blank" rel="noopener">Resmi metin (mevzuat.gov.tr)</a><input type="search" id="dq" placeholder="Bu metinde ara..." value="${E(q||'')}"><input type="text" id="da" placeholder="Madde no" style="width:110px" value="${E(art||'')}"></div><h3 style="margin:10px 0 0">${E(x[0])}</h3><div class="mut">${E(MT[x[1]])} · ${E(x[2])}</div>`;
+ $('#dx').onclick=()=>$('#dr').classList.remove('on');$('#drb').textContent='Metin açılıyor...';
+ let t;try{t=await doc(i)}catch(e){$('#drb').textContent=e.message;return}
+ const draw=()=>{const s=$('#dq').value,r=s.length>2?rx(s):null;let n=0;
+  $('#drb').innerHTML=t.split('\n').map(p=>{const a=ART.exec(p);const h=r&&r.test(p);if(h)n++;return a?`<p data-art="${/^\s*(madde|MADDE|Madde)/.test(p)?a[1]:''}"><b>${hi(p.slice(0,a[0].length),r)}</b>${hi(p.slice(a[0].length),r)}</p>`:`<p>${hi(p,r)}</p>`}).join('');
+  if(r){const k=$('#drb mark');if(k)k.scrollIntoView({block:'center'})}};
+ const jump=()=>{const v=$('#da').value.trim();const el=v&&$('#drb').querySelector(`[data-art="${CSS.escape(v)}"]`);if(el){el.className='son';el.scrollIntoView()}};
+ draw();$('#drb').scrollTop=0;if(q){const k=$('#drb mark');if(k)k.scrollIntoView({block:'center'})}if(art)jump();$('#dq').oninput=draw;$('#da').onchange=jump}
+
+/* ---------- arama ---------- */
+const AV={q:'',sc:'-1',yil:'0'};let run=0;
+function ara(){m.innerHTML=`<input type="search" class="big" id="aq" placeholder="Kelime ya da cümle yazın: yıllık izin, hayatın olağan akışı, ecrimisil..." value="${E(AV.q)}">
+ <div class="tools" style="margin-top:10px"><select id="as"><option value="-1">Tüm kurum türleri</option>${SC.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select><select id="ay"><option value="0">Tüm yıllar</option><option value="2023">2023 ve sonrası</option><option value="2025">2025 ve sonrası</option></select>
+ <button class="btn" id="a1">Başlıklarda ara</button><button class="btn" id="a2">Bulgu tam metninde ara</button><button class="btn" id="a3">Mevzuat metninde ara</button></div><div id="ao"></div>`;
+ $('#as').value=AV.sc;$('#ay').value=AV.yil;
+ const rd=()=>{AV.q=$('#aq').value;AV.sc=$('#as').value;AV.yil=$('#ay').value;return AV.q.trim().length>1};
+ $('#a1').onclick=()=>rd()&&quick();$('#a2').onclick=()=>rd()&&deep();$('#a3').onclick=()=>rd()&&law();$('#aq').onkeydown=e=>{if(e.key==='Enter'&&rd())quick()};
+ if(AV.q.trim().length>1)quick()}
+const okF=j=>{const p=R[F[j][0]];return (AV.sc<0||p[3]==AV.sc)&&p[2]>=+AV.yil};
+const byYear=(a,b)=>R[F[b][0]][2]-R[F[a][0]][2];
+function quick(){run++;const r=rx(AV.q),o=$('#ao');curR=r;
+ const top=T.map((t,i)=>i).filter(i=>r.test(T[i].t)||r.test(T[i].fix));
+ const f=[];F.forEach((x,j)=>{if((r.test(x[1])||r.test(R[x[0]][1]))&&okF(j))f.push(j)});f.sort(byYear);
+ const d=[];M.forEach((x,i)=>{if(r.test(x[0]))d.push(i)});
+ o.innerHTML=(top.length?`<h2>Konu başlıkları (${top.length})</h2><div class="card">${top.map(i=>[0,1].filter(s=>T[i].S[s]).map(s=>`<button class="row" data-topic="${s}:${i}">${hi(T[i].t,r)} <span class="mut">${SC[s]} %${T[i].S[s].p}</span></button>`).join('')).join('')}</div>`:'')+
+ `<h2>Bulgu başlıkları (${N(f.length)})</h2><div class="card" id="rf"></div><h2>Mevzuat adları (${N(d.length)})</h2><div class="card">${d.slice(0,60).map(i=>mrow(i,r)).join('')||'Yok'}</div><p class="mut">Daha derin arama için yukarıdaki "tam metin" düğmelerini kullanın.</p>`;
+ more($('#rf'),reg(f),r)}
+async function deep(){const my=++run,r=rx(AV.q),o=$('#ao');curR=r;const hits=[];
+ o.innerHTML=`<h2 id="hn">Aranıyor...</h2><div class="prog"><i id="pr"></i></div><div class="card" id="rf"></div>`;
+ const li=reg(hits);const total=Math.ceil(F.length/D.CH);let shown=0;
+ const show=()=>{const box=$('#rf');hits.slice(shown,shown+30).forEach(j=>{box.insertAdjacentHTML('beforeend',`<div>${fnd(j,r,li)}<div class="mut sn" style="margin:0 0 8px">${SN.get(j)}</div></div>`)});shown=Math.min(hits.length,shown+30)};
+ const SN=new Map();
+ try{for(let c=total-1;c>=0;c--){const part=await load('b'+c);if(my!==run)return;
+  part.forEach((t,n)=>{const j=c*D.CH+n;const k=t.search(r);if(k>=0&&okF(j)){hits.push(j);const a=Math.max(0,k-160);SN.set(j,'…'+hi(t.slice(a,a+360).replace(/\n/g,' '),r)+'…')}});
+  $('#pr').style.width=100*(total-c)/total+'%';$('#hn').textContent=`${N(hits.length)} bulguda geçiyor`}}catch(e){o.innerHTML=`<div class="warn">${E(e.message)}. Güncel Chrome ya da Edge kullanın.</div>`;return}
+ hits.sort(byYear);$('#pr').parentNode.remove();if(!hits.length)return;show();
+ const b=document.createElement('button');b.className='btn';b.textContent='Daha fazla göster';b.onclick=()=>{show();if(shown>=hits.length)b.remove()};if(shown<hits.length)$('#rf').after(b)}
+async function law(){const my=++run,r=rx(AV.q),o=$('#ao');curR=r;const hits=[];
+ o.innerHTML=`<h2 id="hn">Aranıyor...</h2><div class="prog"><i id="pr"></i></div><div class="card" id="rm"></div>`;
+ try{for(let c=0;c<D.MN;c++){const part=await load('m'+c);if(my!==run)return;
+  for(const i in part){const t=part[i],k=t.search(r);if(k>=0){const a=Math.max(0,k-150);const bef=t.slice(0,k);const am=[...bef.matchAll(/\n\s*(?:MADDE|Madde)\s*(\d+)/g)].pop();hits.push([+i,am?am[1]:'',t.slice(a,a+340).replace(/\n/g,' ')])}}
+  $('#pr').style.width=100*(c+1)/D.MN+'%';$('#hn').textContent=`${N(hits.length)} mevzuat metninde geçiyor`}}catch(e){o.innerHTML=`<div class="warn">${E(e.message)}. Güncel Chrome ya da Edge kullanın.</div>`;return}
+ hits.sort((a,b)=>M[a[0]][3]-M[b[0]][3]||M[a[0]][1]-M[b[0]][1]);$('#pr').parentNode.remove();
+ let shown=0;const show=()=>{$('#rm').insertAdjacentHTML('beforeend',hits.slice(shown,shown+40).map(([i,a,sn])=>`<button class="row" data-doc="${i}" data-q="${E(AV.q)}"><b>${E(M[i][0])}</b> <span class="mut">${E(MT[M[i][1]])} ${E(M[i][2])}${a?' · md. '+a:''}</span><br><span class="mut">…${hi(sn,r)}…</span></button>`).join(''));shown+=40};
+ show();const b=document.createElement('button');b.className='btn';b.textContent='Daha fazla göster';b.onclick=()=>{show();if(shown>=hits.length)b.remove()};if(shown<hits.length)$('#rm').after(b)}
+
+/* ---------- sahadan, listem, hakkinda ---------- */
+function saha(){m.innerHTML=D.saha.map(g=>`<h2>${E(g[0])}</h2>`+g[1].map(x=>`<div class="card"><h3 style="margin-top:0">${E(x[0])}</h3><p>${E(x[1])}</p><a href="${x[3]}" target="_blank" rel="noopener">Kaynak: ${E(x[2])}</a></div>`).join('')).join('')}
+function listem(){const f=Object.keys(ST.f).map(Number).filter(j=>F[j]),t=Object.keys(ST.t).filter(k=>ST.t[k]);
+ m.innerHTML=`<h2>Listem</h2><p class="mut">Bu liste yalnız bu bilgisayardaki tarayıcıda saklanır.</p><div class="tools"><button class="btn" id="ex">Excel için indir (CSV)</button><button class="btn" id="pr">Yazdır</button></div>
+ <h3>Kaydedilen bulgular (${f.length})</h3><div class="card" id="lf">${f.length?'':'Bulguların yanındaki ☆ işaretine basın.'}</div><h3>Kontrol ettiğim konular (${t.length})</h3><div class="card">${t.map(k=>`<div class="row">✔ ${E(k.slice(2))} <span class="mut">${SC[+k[0]]}</span></div>`).join('')||'Henüz yok.'}</div>`;
+ if(f.length)more($('#lf'),reg(f),null,200);
+ $('#pr').onclick=()=>print();
+ $('#ex').onclick=()=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"';const rows=[['Tür','Konu','Bulgu','Kurum','Yıl','Sayfa','PDF']].concat(f.map(j=>{const x=F[j],p=R[x[0]];return ['Bulgu',T[x[2]]?T[x[2]].t:'',x[1],p[1],p[2],x[3],pdf(x[0])]}),t.map(k=>['Kontrol edildi',k.slice(2),'',SC[+k[0]],'','','']));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv'}));a.download='okyanus-listem.csv';a.click()}}
+function hakkinda(){m.innerHTML=`<div class="card">${D.hakkinda}</div>`}
+
+/* ---------- yonlendirme ---------- */
+const TABS={p:['Panel',panel],b:['Belediye sorunları',()=>{V.s=0;sorun()}],s:['Şirket sorunları',()=>{V.s=1;sorun()}],k:['Kurum karnesi',kurum],m:['Mevzuat',mevzuat],a:['Ara',ara],n:['Sahadan notlar',saha],l:['Listem',listem],h:['Hakkında',hakkinda]};
+let view='p';
+function go(v){view=v;run++;curR=null;$('#dr').classList.remove('on');$('#nav').innerHTML=Object.entries(TABS).map(([k,x])=>`<button data-tab="${k}" class="${k===v?'on':''}">${x[0]}</button>`).join('');TABS[v][1]();scrollTo(0,0)}
+function toTopic(s,i){V.s=s;V.a=T[i].a;V.q='';go(['b','s'][s]);openTopic(s,i);$('#k'+i).scrollIntoView()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tab],[data-area],[data-topic],[data-open],[data-sub],[data-read],[data-star],[data-inst],[data-law],[data-doc]');if(!t)return;const d=t.dataset;
+ if(d.tab)go(d.tab);
+ else if(d.area!==undefined){V.a=+d.area;V.q='';V.s=0;go('b')}
+ else if(d.topic)toTopic(...d.topic.split(':').map(Number));
+ else if(d.open)openTopic(...d.open.split(':').map(Number));
+ else if(d.sub)openSub(t);
+ else if(d.read!==undefined)read(+d.read,+d.list);
+ else if(d.star!==undefined){const j=+d.star;if(ST.f[j])delete ST.f[j];else ST.f[j]=1;save();t.textContent=t.textContent.length>1?(ST.f[j]?'★ Listemde':'☆ Listeme ekle'):(ST.f[j]?'★':'☆')}
+ else if(d.inst!==undefined)karne(+d.inst);
+ else if(d.law){const x=D.LN[d.law];if(x)openDoc(x[0],d.art)}
+ else if(d.doc!==undefined)openDoc(+d.doc,'',d.q)});
+document.addEventListener('change',e=>{const c=e.target.dataset.chk;if(c){ST.t[c]=e.target.checked;save()}});
+$('#gf').onsubmit=e=>{e.preventDefault();AV.q=$('#gq').value;go('a')};
+$('#sub').textContent=D.sub;go('p');
+</script></body></html>
