@@ -1,5 +1,5 @@
 """faturakaydi.com.tr/api/okyanus'tan yeni okunan raporları çeker, ham/r altına yazar."""
-import gzip, json, os, sys, time, urllib.request, urllib.parse
+import gzip, json, os, sys, time, urllib.error, urllib.request, urllib.parse
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HAM = os.path.join(KOK, 'ham', 'r')
@@ -12,6 +12,12 @@ def getir(url):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={'user-agent': 'okyanus-derleyici/1.0'}), timeout=120) as r:
                 return json.loads(r.read().decode('utf-8'))
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                print('API henüz yok (404)', file=sys.stderr)
+                return {}
+            print('hata', e, file=sys.stderr)
+            time.sleep(10 * (deneme + 1))
         except Exception as e:
             print('hata', e, file=sys.stderr)
             time.sleep(10 * (deneme + 1))
