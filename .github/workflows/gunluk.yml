@@ -26,6 +26,17 @@ jobs:
           git diff --cached --quiet || (git commit -q -m "Yeni raporlar $(date -u +%F)" && (git push -q || (git pull -q --rebase && git push -q)))
       - name: Derle
         run: python3 arac/kur.py
+      - name: Hızlı yayın
+        run: |
+          set -e
+          cat cikti/veri/surum.json | sha1sum | cut -c1-12 > cikti/veri/imza.txt
+          git fetch -q --depth 1 origin gh-pages || true
+          if git show FETCH_HEAD:veri/imza.txt > /tmp/eski.txt 2>/dev/null && cmp -s /tmp/eski.txt cikti/veri/imza.txt && [ "${{ github.event_name }}" = "schedule" ]; then echo "değişiklik yok"; exit 0; fi
+          export GIT_INDEX_FILE=/tmp/yayin.index
+          git --work-tree=cikti add -A .
+          TREE=$(git write-tree)
+          COMMIT=$(echo "Yayın $(date -u +%FT%TZ)" | git commit-tree $TREE)
+          git push -q -f origin $COMMIT:refs/heads/gh-pages
       - name: Sayıştay listelerini tara
         run: python3 arac/kontrol.py
       - name: Liste kaydını sakla
