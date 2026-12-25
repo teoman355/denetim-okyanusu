@@ -60,13 +60,17 @@ def main():
         print('liste yakın zamanda tarandı'); return yaz(L)
     ilk = not L['ilkBitti']
     hata = 0
+    yil = datetime.date.today().year
+    # ilk taramada bütün sayfalar; sonra her gün yalnız son iki yılın listeleri (yeni raporlar orada çıkar)
+    filtreler = [''] if ilk else [f'yil={yil - 1}&', f'yil={yil}&']
     for kat, tur in KATEGORILER:
-        h = getir(f'{BASE}/reports/category/{kat}')
+      for flt in filtreler:
+        h = getir(f'{BASE}/reports/category/{kat}?{flt}page=1')
         if h is None:
             hata += 1; continue
         _, son = liste_oku(h)
         for p in range(1, son + 1):
-            h = getir(f'{BASE}/reports/category/{kat}?page={p}') if p > 1 else h
+            h = getir(f'{BASE}/reports/category/{kat}?{flt}page={p}') if p > 1 else h
             if h is None:
                 hata += 1; continue
             for rid, slug, ad, yil in liste_oku(h)[0]:

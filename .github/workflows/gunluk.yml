@@ -23,7 +23,7 @@ jobs:
         run: |
           git config user.name "okyanus-bot"; git config user.email "okyanus-bot@users.noreply.github.com"
           git add ham
-          git diff --cached --quiet || (git commit -q -m "Yeni raporlar $(date -u +%F)" && git push -q)
+          git diff --cached --quiet || (git commit -q -m "Yeni raporlar $(date -u +%F)" && (git push -q || (git pull -q --rebase && git push -q)))
       - name: Derle
         run: python3 arac/kur.py
       - name: Sayıştay listelerini tara
@@ -31,7 +31,7 @@ jobs:
       - name: Liste kaydını sakla
         run: |
           git add ham/liste.json 2>/dev/null || true
-          git diff --cached --quiet || (git commit -q -m "Rapor listesi $(date -u +%F)" && git push -q)
+          git diff --cached --quiet || (git commit -q -m "Rapor listesi $(date -u +%F)" && (git push -q || (git pull -q --rebase && git push -q)))
       - name: Yayımla (gh-pages)
         run: |
           set -e
