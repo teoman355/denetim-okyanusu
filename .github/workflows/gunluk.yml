@@ -14,7 +14,7 @@ concurrency:
 jobs:
   derle:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: Yeni raporları al
@@ -26,6 +26,12 @@ jobs:
           git diff --cached --quiet || (git commit -q -m "Yeni raporlar $(date -u +%F)" && git push -q)
       - name: Derle
         run: python3 arac/kur.py
+      - name: Sayıştay listelerini tara
+        run: python3 arac/kontrol.py
+      - name: Liste kaydını sakla
+        run: |
+          git add ham/liste.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -q -m "Rapor listesi $(date -u +%F)" && git push -q)
       - name: Yayımla (gh-pages)
         run: |
           set -e
