@@ -9,18 +9,55 @@
   const harf = (s) => sade(s).replace(/[^A-Z0-9]+/g, '');
 
   async function raporOku(u8, inflate) {
-    const metin = await D.pdfMetin(u8, inflate, { maxSayfa: 3000 });
+    const metin = harfDuzelt(await D.pdfMetin(u8, inflate, { maxSayfa: 3000 }));
     const sayfalar = metin.split('\f');
     if (sayfalar.length && !sayfalar[sayfalar.length - 1].trim()) sayfalar.pop();
     const sayfa = sayfalar.length;
     const liste = D.bulgulariAyikla(metin);
     const harfSay = metin.replace(/\s+/g, '').length;
     if (!liste.bulgular.length) {
-      const S = sade(metin), yok = /HERHANGI BIR (DENETIM )?BULGU(SU)? TESPIT EDILMEMISTIR|BULGU(YA)? (YER VERILMEMISTIR|RASTLANMAMISTIR)/.test(S) || !/DENETIM BULGULARI|BULGU LISTESI/.test(S);
+      // 2017 ve öncesi düzen: liste yok, gövdede "BULGU 1: Başlık"
+      const eski = eskiAyikla(sayfalar);
+      if (eski.length) return { sayfa, bulgular: eski, eslesen: eski.length, durum: 'ok', duzen: 'eski' };
+      // "bulgusuz" yalnız raporda açıkça yazıyorsa; aksi halde okunamamış sayılır
+      const yok = /HERHANGI BIR (DENETIM )?(BULGU|TESPIT|HUSUS)[A-Z]* (TESPIT EDILMEMISTIR|BULUNMAMAKTADIR|RASTLANMAMISTIR|YER VERILMEMISTIR)|BULGU(YA)? (YER VERILMEMISTIR|RASTLANMAMISTIR)/.test(sade(metin).replace(/\s+/g, ' '));
       return { sayfa, bulgular: [], durum: yok ? 'bulgusuz' : harfSay < sayfa * 200 ? 'taranmis' : 'listeyok' };
     }
     const govde = govdeAyikla(sayfalar, liste.bulgular);
     return { sayfa, bulgular: govde.bulgular, eslesen: govde.eslesen, durum: 'ok' };
+  }
+
+  // eski PDF yazı tiplerindeki bozuk Türkçe harfleri düzelt
+  const OZEL = { 'ø': 'İ', 'Õ': 'ı', 'ú': 'ş', 'ù': 'Ş', '÷': 'ğ', 'ö': 'Ğ', d: 'Ç' };
+  function harfDuzelt(t) {
+    return String(t).replace(/\u0000([\s\S])/g, (m, c) => OZEL[c] || (c.charCodeAt(0) >= 3 && c.charCodeAt(0) <= 0x5d ? String.fromCharCode(c.charCodeAt(0) + 29) : c))
+      .replace(/Ġ/g, 'İ').replace(/ġ/g, 'Ş').replace(/Ģ/g, 'ş').replace(/ģ/g, 'ş');
+  }
+
+  const KUCUK = new Set(['ve', 'ile', 'için', 'veya', 'ya', 'da', 'de', 'dair', 'olan', 'olarak', 'gibi', 'bu', 'bir', 'sayılı', 'nci', 'ncı', 'üncü', 'uncu', 'inci', 'ıncı']);
+  function baslikDevami(t) {
+    const w = t.split(' ').filter((x) => /[A-Za-zÇĞİÖŞÜçğıöşü]/.test(x)); if (!w.length || t.length > 130) return false;
+    const say = w.filter((x) => !KUCUK.has(x.toLocaleLowerCase('tr-TR').replace(/[^a-zçğıöşü]/g, '')));
+    return say.length ? say.filter((x) => /^[^a-zçğıöşüA-ZÇĞİÖŞÜ]*[A-ZÇĞİÖŞÜ]/.test(x) || /^\d/.test(x)).length / say.length >= 0.8 : true;
+  }
+  function eskiAyikla(sayfalar) {
+    const L = satirlar(sayfalar), out = []; let tur = 'A', cur = null; const no = { A: 0, B: 0 };
+    const kapat = () => { if (cur) { cur.govde = paragraf(cur.s).slice(0, 40000); delete cur.s; if (cur.baslik.length > 8 && cur.govde.length > 60) { cur.no = ++no[cur.tur]; out.push(cur); } } cur = null; };
+    for (let i = 0; i < L.length; i++) {
+      const { t, k, p } = L[i];
+      if (/\.{5,}|…{2,}/.test(t)) continue; // içindekiler
+      if (/^\d{1,2}\.\s*DENETIM GORUSUNUN DAYANA/.test(k)) { kapat(); tur = 'A'; continue; }
+      if (/^\d{1,2}\.\s*DENETIM GORUSUNU ETKILEMEYEN/.test(k)) { kapat(); tur = 'B'; continue; }
+      if (/^\d{1,2}\.\s*(DENETIM GORUSU|EKLER)\b/.test(k) || /^EK(LER)?\s*[-:]?\s*\d*\s*:?$/.test(k)) { kapat(); tur = 'B'; continue; }
+      const m = /^BULGU\s*(?:NO\s*:?\s*)?\d{1,3}\s*[:.)\-]\s*(.*)$/i.exec(t);
+      if (m) {
+        kapat(); let b = m[1].trim(), j = i;
+        while (j + 1 < L.length && b.length < 420 && !/\.$/.test(b) && (!b || baslikDevami(L[j + 1].t)) && !/^BULGU\s*\d/.test(L[j + 1].k)) { j++; b = (b + ' ' + L[j].t).trim(); if (L[j].t.length < 45) break; }
+        cur = { no: 0, tur, baslik: b.replace(/\s+/g, ' ').replace(/[.\s]+$/, '').slice(0, 450), sayfa: p, s: [] }; i = j; continue;
+      }
+      if (cur) cur.s.push(t);
+    }
+    kapat(); return out;
   }
 
   // satırlar: [{t, p}] ; tekrar eden üst/alt bilgi satırları ve sayfa numaraları atılır
@@ -90,5 +127,5 @@
     return P.join('\n');
   }
 
-  return { raporOku, govdeAyikla, paragraf, satirlar };
+  return { eskiAyikla, harfDuzelt, raporOku, govdeAyikla, paragraf, satirlar };
 });

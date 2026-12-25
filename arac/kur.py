@@ -77,14 +77,20 @@ def main():
 
     # ---- yeni raporlar
     yeni = []
+    okunamayan = 0
     for yol in sorted(glob.glob(os.path.join(HAM, '*.json.gz'))):
         r = json.loads(gzip.decompress(open(yol, 'rb').read()).decode('utf-8'))
         if r['id'] in taban_id:
             continue
+        # Bulgusu çıkarılamayan rapor "bulgu yok" gibi gösterilmez; yeniden okunana kadar yayına girmez.
+        # (okuyucu sürümü 1, 2017 ve öncesinin düzenini tanımıyordu ve onları yanlışlıkla 'bulgusuz' işaretledi)
+        if not r.get('bulgular') and not (r.get('durum') == 'bulgusuz' and r.get('kaynak', '').endswith('2')):
+            okunamayan += 1
+            continue
         yeni.append(r)
     yeni.sort(key=lambda r: (r.get('eklenme') or '', r['ad']))
     yeni_sayfa = sum(int(r.get('sayfa') or 0) for r in yeni)
-    print('yeni rapor', len(yeni), 'sayfa', yeni_sayfa)
+    print('okunamayan', okunamayan, 'yeni rapor', len(yeni), 'sayfa', yeni_sayfa)
 
     # ---- konu modeli
     diger = next((i for i, t in enumerate(T) if t['t'] == 'Diğer tekil bulgular'), len(T) - 1)
