@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Yeni raporları al
-        run: python3 arac/al.py 2>&1 | tee ham/gunluk.txt
+        run: mkdir -p ham/r && python3 arac/al.py 2>&1 | tee ham/gunluk.txt
       - name: Ham veriyi kaydet
         run: |
           git config user.name "okyanus-bot"; git config user.email "okyanus-bot@users.noreply.github.com"
