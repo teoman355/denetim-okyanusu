@@ -1,0 +1,15 @@
+name: deneme
+on: [push]
+permissions:
+  contents: write
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "calisti $(date -u)" > deneme.txt
+          curl -s -o /dev/null -w "%{http_code} %{time_total}\n" -A "Mozilla/5.0" https://www.sayistay.gov.tr/reports/category/30-ozel-idareler >> deneme.txt || echo curlhata >> deneme.txt
+          which pdftotext >> deneme.txt || echo yok >> deneme.txt
+          git config user.name "okyanus-bot"; git config user.email "okyanus-bot@users.noreply.github.com"
+          git add deneme.txt; git commit -m "deneme [skip ci]"; git push
