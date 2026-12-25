@@ -1,5 +1,7 @@
 name: deneme
-on: [push]
+on:
+  push:
+    paths: ['.github/workflows/deneme.yml']
 permissions:
   contents: write
 jobs:
@@ -8,8 +10,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          echo "calisti $(date -u)" > deneme.txt
-          curl -s -o /dev/null -w "%{http_code} %{time_total}\n" -A "Mozilla/5.0" https://www.sayistay.gov.tr/reports/category/30-ozel-idareler >> deneme.txt || echo curlhata >> deneme.txt
-          which pdftotext >> deneme.txt || echo yok >> deneme.txt
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          mkdir -p ornek
+          for id in peYMLKvQd9-aldas-altyapi-yonetim-ve-danismanlik-hizmetleri-sanayi-ve-ticaret-anonim-sirketi 6do3Bm9YXx-adana-buyuksehir-belediyesi xLYGPNKop4-duzce-il-ozel-idaresi 9XQWOO4QpN-ankara-kalkinma-ajansi 3012-istanbul-sisli-belediyesi-kent-yol-as 0k2oe3qQne-elazig-belediyesi; do
+            s=$(date +%s); curl -s -L -A "Mozilla/5.0" --max-time 300 -o ornek/$id.pdf https://www.sayistay.gov.tr/reports/download/$id; e=$(date +%s)
+            echo "$id $((e-s))s $(stat -c%s ornek/$id.pdf) $(pdfinfo ornek/$id.pdf 2>&1 | grep Pages)" >> ornek/sure.txt
+            pdftotext ornek/$id.pdf ornek/$id.txt || true
+            pdftotext -layout ornek/$id.pdf ornek/$id.layout.txt || true
+            rm ornek/$id.pdf
+          done
           git config user.name "okyanus-bot"; git config user.email "okyanus-bot@users.noreply.github.com"
-          git add deneme.txt; git commit -m "deneme [skip ci]"; git push
+          git add ornek; git commit -m "ornek metinler [skip ci]"; git push
