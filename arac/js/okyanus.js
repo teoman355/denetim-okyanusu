@@ -52,7 +52,7 @@
       const m = /^BULGU\s*(?:NO\s*:?\s*)?\d{1,3}\s*[:.)\-]\s*(.*)$/i.exec(t);
       if (m) {
         kapat(); let b = m[1].trim(), j = i;
-        while (j + 1 < L.length && b.length < 420 && !/\.$/.test(b) && (!b || baslikDevami(L[j + 1].t)) && !/^BULGU\s*\d/.test(L[j + 1].k)) { j++; b = (b + ' ' + L[j].t).trim(); if (L[j].t.length < 45) break; }
+        while (j + 1 < L.length && b.length < 420 && (!/\.$/.test(b) || /A\.\s?Ş\.$/.test(b)) && !(/m[ae]s[ıi]$/.test(b) && !/^(ve|ile|veya|ya da)\b/i.test(L[j + 1].t)) && (!b || baslikDevami(L[j + 1].t)) && !/^BULGU\s*\d/.test(L[j + 1].k)) { j++; b = (b + ' ' + L[j].t).trim(); if (L[j].t.length < 45) break; }
         cur = { no: 0, tur, baslik: b.replace(/\s+/g, ' ').replace(/[.\s]+$/, '').slice(0, 450), sayfa: p, s: [] }; i = j; continue;
       }
       if (cur) cur.s.push(t);
