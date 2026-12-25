@@ -16,7 +16,7 @@
     const liste = D.bulgulariAyikla(metin);
     const harfSay = metin.replace(/\s+/g, '').length;
     if (!liste.bulgular.length) {
-      const yok = /HERHANGI BIR (DENETIM )?BULGU(SU)? TESPIT EDILMEMISTIR|BULGU(YA)? (YER VERILMEMISTIR|RASTLANMAMISTIR)/.test(sade(metin));
+      const S = sade(metin), yok = /HERHANGI BIR (DENETIM )?BULGU(SU)? TESPIT EDILMEMISTIR|BULGU(YA)? (YER VERILMEMISTIR|RASTLANMAMISTIR)/.test(S) || !/DENETIM BULGULARI|BULGU LISTESI/.test(S);
       return { sayfa, bulgular: [], durum: yok ? 'bulgusuz' : harfSay < sayfa * 200 ? 'taranmis' : 'listeyok' };
     }
     const govde = govdeAyikla(sayfalar, liste.bulgular);
@@ -31,7 +31,7 @@
       for (const ham of s.split('\n')) { const t = ham.replace(/\s+/g, ' ').trim(); if (!t) continue; L.push({ t, p: i + 1, k: sade(t) }); if (t.length < 140 && !gor.has(t)) { gor.add(t); sik.set(t, (sik.get(t) || 0) + 1); } }
     });
     const esik = Math.max(3, Math.floor(sayfalar.length * 0.3));
-    return L.filter((x) => !(sik.get(x.t) >= esik) && !/^(-\s*)?\d{1,3}(\s*-)?$/.test(x.t) && !/^SAYFA \d+/.test(x.k));
+    return L.filter((x) => !(sik.get(x.t) >= esik) && !/^(-\s*)?\d{1,3}(\s*-)?$/.test(x.t) && !/^SAYFA \d+/.test(x.k) && !/^T\.?C\.? SAYISTAY BASKANLIGI \d{5}|E-POSTA: SAYISTAY@|^HTTPS?:\/\/WWW\.SAYISTAY/.test(x.k));
   }
 
   function govdeAyikla(sayfalar, liste) {
@@ -67,7 +67,7 @@
       const satir = [];
       for (let i = x.son + 1; i < bitis; i++) {
         const k = L[i].k;
-        if (!sonraki && /^(EKLER|EK\s*[-:]?\s*\d+\s*[:.\-]|TABLOLAR LISTESI|KISALTMALAR)$/.test(k)) break;
+        if (!sonraki && /^(EKLER|EK\s*[-:]?\s*\d+\b.*|TABLOLAR LISTESI|KISALTMALAR|.*ONCEKI (YIL|DONEM|DENETIM).*(BULGU|RAPOR).*|.*BULGULARIN (IZLENMESI|DURUMU).*)$/.test(k) && k.length < 160) break;
         if (bolumBasi(k)) continue;
         satir.push(L[i].t);
       }
